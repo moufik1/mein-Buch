@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mein Buch – Persönliche Wortschatzsammlung und Erklärungen">
+  <title>Mein Buch – Wortschatz & Erklärungen</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>
+        <i class="fas fa-book-open" aria-hidden="true"></i>
+        <span>Mein Buch</span>
+      </h1>
+      <button id="themeToggle" class="theme-toggle" aria-label="Design wechseln">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+        <span class="sr-only">Design wechseln</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <section class="search-section">
+        <div class="search-container">
+          <label for="search" class="sr-only">Wort suchen</label>
+          <div class="search-input-wrapper">
+            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+            <input 
+              type="search" 
+              id="search" 
+              class="search-input" 
+              placeholder="Wort suchen …" 
+              aria-label="Wort suchen"
+            >
+          </div>
+          <button id="addBtn" class="btn btn-primary">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            <span>Neuer Eintrag</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="entries-section">
+        <div id="empty" class="empty-state">
+          <i class="fas fa-book-open-reader" aria-hidden="true"></i>
+          <p>Noch keine Einträge – leg los!</p>
+        </div>
+        <ul id="entriesList" class="entries-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Entry Modal -->
+  <dialog id="entryModal" class="modal" aria-labelledby="modalTitle">
+    <form id="entryForm" class="modal-form" method="dialog">
+      <h2 id="modalTitle" class="modal-title">Neuer Eintrag</h2>
+      
+      <div class="form-group">
+        <label for="wordInput" class="form-label">Wort</label>
+        <input 
+          type="text" 
+          id="wordInput" 
+          class="form-input" 
+          required 
+          minlength="1" 
+          maxlength="100"
+          aria-required="true"
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="defInput" class="form-label">Erklärung</label>
+        <textarea 
+          id="defInput" 
+          class="form-textarea" 
+          required 
+          minlength="1" 
+          maxlength="1000"
+          rows="5"
+          aria-required="true"
+        ></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="reset" class="btn btn-text">
+          <i class="fas fa-times" aria-hidden="true"></i>
+          <span>Abbrechen</span>
+        </button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">
+          <i class="fas fa-save" aria-hidden="true"></i>
+          <span>Speichern</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirmDialog" class="modal confirm-modal" aria-labelledby="confirmTitle">
+    <div class="modal-content">
+      <h3 id="confirmTitle" class="confirm-title">Eintrag löschen?</h3>
+      <p class="confirm-message">Möchten Sie diesen Eintrag wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-text" data-action="cancel">Abbrechen</button>
+        <button type="button" class="btn btn-danger" data-action="confirm">
+          <i class="fas fa-trash" aria-hidden="true"></i>
+          <span>Löschen</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Scripts -->
+  <script src="app.js" type="module"></script>
+</body>
+</html>
